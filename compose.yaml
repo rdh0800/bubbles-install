@@ -1,0 +1,27 @@
+# bubbles: https://github.com/rdh0800/bubbles-install
+#
+# Linux: put this file into an empty folder and run there:  docker compose up -d
+# NAS: paste it as a new project (Synology) or application (QNAP).
+# Then open http://<address of the server>:8080
+
+services:
+  bubbles:
+    image: ghcr.io/rdh0800/bubbles:${BUBBLES_VERSION:-latest}
+    restart: unless-stopped
+    ports:
+      # The number in the middle is the port you open in the browser: change it when 8080 is taken
+      - "0.0.0.0:${BUBBLES_PORT:-8080}:8080"
+    volumes:
+      # The database and the backups: the folder "data" next to this file
+      - ./data:/data
+    environment:
+      # Whose files in "data" are: the numbers of your user and group (command: id)
+      PUID: ${PUID:-1000}
+      PGID: ${PGID:-1000}
+      # Behind nginx or another reverse proxy: its address, like 192.168.1.5
+      BUBBLES_PROXY: ${BUBBLES_PROXY:-}
+      # Only home networks and VPN may open the app. More networks, like 203.0.113.0/24, or: all
+      BUBBLES_ALLOW: ${BUBBLES_ALLOW:-}
+    security_opt:
+      - no-new-privileges:true
+    stop_grace_period: 20s
