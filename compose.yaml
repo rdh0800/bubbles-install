@@ -14,10 +14,15 @@ services:
     volumes:
       # The database and the backups: the folder "data" next to this file
       - ./data:/data
+      # The backups on another disk: take the "# " away and write its folder instead of /mnt/nas/bubbles
+      # - /mnt/nas/bubbles:/data/backups
     environment:
       # Whose files in "data" are: the numbers of your user and group (command: id)
       PUID: ${PUID:-1000}
       PGID: ${PGID:-1000}
+      # Your time zone: a backup is made every night at 3:30, and kept for this many days
+      TZ: ${TZ:-Europe/Kyiv}
+      BUBBLES_BACKUP_DAYS: ${BUBBLES_BACKUP_DAYS:-30}
       # Behind nginx or another reverse proxy: its address, like 192.168.1.5
       BUBBLES_PROXY: ${BUBBLES_PROXY:-}
       # Only home networks and VPN may open the app. More networks, like 203.0.113.0/24, or: all

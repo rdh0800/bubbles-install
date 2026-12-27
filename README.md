@@ -26,6 +26,8 @@ Write them into a file `.env` next to `compose.yaml`, one per line, and run `doc
 | --- | --- | --- |
 | `BUBBLES_PORT` | The port you open in the browser | `8080` |
 | `PUID`, `PGID` | Who owns the files in `data`: your numbers from the command `id` | `1000` |
+| `TZ` | Your time zone: the nightly backup is made at 3:30 | `Europe/Kyiv` |
+| `BUBBLES_BACKUP_DAYS` | How many days a backup is kept | `30` |
 | `BUBBLES_PROXY` | The address of nginx or another reverse proxy | none is trusted |
 | `BUBBLES_ALLOW` | More networks that may open the app, like `203.0.113.0/24`; `all` lets everyone in | only home networks and VPN |
 
@@ -37,6 +39,15 @@ Write them into a file `.env` next to `compose.yaml`, one per line, and run `doc
 ```
 
 The script makes a backup first. The data stays in the folder `data`.
+
+## Backups
+
+The app makes one every night and before every update. They are in `data/backups`; in the app they are
+in Settings: download, restore, upload a file. A folder on another disk survives when this one dies:
+see the line about it in `compose.yaml`.
+
+**Moving to another server:** download a backup, install bubbles there, and choose "Restore from a
+backup" on its first screen.
 
 ## HTTPS
 
