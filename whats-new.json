@@ -1,6 +1,27 @@
 {
   "releases": [
     {
+      "version": "0.5.0",
+      "date": "2026-12-28",
+      "notes": {
+        "uk": [
+          "Повторювані покупки: інтернет, садок, підписки. У формі покупки оберіть «Повтор» — щодня, щотижня, щомісяця, щороку або своє число.",
+          "Після «Куплено» на тому самому місці одразу з'являється наступна, з новим терміном і без грошей.",
+          "Скасування «Куплено» прибирає наступну й повертає попередню з грошима."
+        ],
+        "en": [
+          "Recurring purchases: the internet, a kindergarten, subscriptions. Choose “Repeat” in the form of a purchase: every day, week, month, year, or your own number.",
+          "After “Bought” the next one appears at once in the same place, with a new deadline and without money.",
+          "Cancelling “Bought” takes the next one away and brings the previous one back with its money."
+        ],
+        "ru": [
+          "Повторяющиеся покупки: интернет, садик, подписки. В форме покупки выберите «Повтор» — каждый день, неделю, месяц, год или своё число.",
+          "После «Куплено» на том же месте сразу появляется следующая, с новым сроком и без денег.",
+          "Отмена «Куплено» убирает следующую и возвращает прежнюю с деньгами."
+        ]
+      }
+    },
+    {
       "version": "0.4.2",
       "date": "2026-12-27",
       "notes": {
