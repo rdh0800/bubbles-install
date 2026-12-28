@@ -1,11 +1,11 @@
 #!/bin/sh
-# Update bubbles, or go back to an earlier version. The data stays.
+# Linux: update bubbles, or go back to an earlier version. The data stays.
 #
 #   ./deploy.sh          the latest version
 #   ./deploy.sh 0.4.0    exactly this one, newer or older
 #
 # It lies next to compose.yaml. What it does: downloads the version, makes a backup, starts the
-# version and waits until it works. The chosen version is kept in the file .env.
+# version and waits until it works. The chosen version is kept in the file compose.override.yaml.
 set -eu
 cd "$(dirname "$0")"
 
@@ -45,7 +45,7 @@ before=
 
 # 1. Download first: without the internet or with a wrong number nothing changes
 say "Downloading $wanted"
-BUBBLES_VERSION=$wanted docker compose pull --quiet bubbles || stop "cannot download the version $wanted"
+docker pull --quiet "$IMAGE:$wanted" >/dev/null || stop "cannot download the version $wanted"
 if [ "$wanted" = latest ]; then
   # Remember the number, not "latest": then it is clear what to go back to
   wanted=$(version_of "$IMAGE:latest")
@@ -65,12 +65,15 @@ elif [ -n "$now" ]; then
   say "The running version does not work: going on without a new backup"
 fi
 
-# 3. Remember the version, keep the other settings, and start it. With sudo the file still belongs to
-# whoever has compose.yaml: they write their settings into it
-touch .env
-{ grep -v '^BUBBLES_VERSION=' .env || true; echo "BUBBLES_VERSION=$wanted"; } > .env.new
-chown "$(stat -c %u:%g compose.yaml)" .env.new 2>/dev/null || true
-mv .env.new .env
+# 3. Remember the version and start it. With sudo the file still belongs to whoever has compose.yaml
+cat > compose.override.yaml <<EOF
+# Written by deploy.sh: which version runs. Your settings belong into compose.yaml
+services:
+  bubbles:
+    image: $IMAGE:$wanted
+    pull_policy: missing
+EOF
+chown "$(stat -c %u:%g compose.yaml)" compose.override.yaml 2>/dev/null || true
 say "Starting $wanted"
 docker compose up --detach bubbles
 

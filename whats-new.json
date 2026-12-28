@@ -1,0 +1,70 @@
+{
+  "releases": [
+    {
+      "version": "0.4.2",
+      "date": "2026-12-27",
+      "notes": {
+        "uk": [
+          "bubbles встановлюється на Synology за п'ять кроків: без папок, прав і налаштувань. Адреса тепер закінчується на :7347.",
+          "Застосунок бачить справжні адреси пристроїв. Якщо Docker або проксі їх ховає, він не пускає нікого й каже, що виправити.",
+          "Якщо застосунок не може запуститися, у лозі один зрозумілий рядок із причиною.",
+          "bubbles можна встановити на телефон і комп'ютер: значок на екрані, без адресного рядка. Кроки — у «Налаштуваннях».",
+          "Раз на день застосунок дізнається, чи вийшла нова версія, і каже про це в меню. Перевірку можна вимкнути."
+        ],
+        "en": [
+          "bubbles installs on a Synology in five steps: no folders, no rights, no settings. The address now ends with :7347.",
+          "The app sees the real addresses of devices. If Docker or a proxy hides them, it lets nobody in and says what to fix.",
+          "When the app cannot start, one clear line in the log says why.",
+          "bubbles can be installed on a phone and a computer: an icon on the screen, no address bar. The steps are in Settings.",
+          "Once a day the app finds out whether a new version is out and says so in the menu. The check can be switched off."
+        ],
+        "ru": [
+          "bubbles ставится на Synology за пять шагов: без папок, прав и настроек. Адрес теперь заканчивается на :7347.",
+          "Приложение видит настоящие адреса устройств. Если Docker или прокси их прячет, оно не пускает никого и говорит, что исправить.",
+          "Если приложение не может запуститься, в логе одна понятная строка с причиной.",
+          "bubbles можно установить на телефон и компьютер: значок на экране, без адресной строки. Шаги — в «Настройках».",
+          "Раз в день приложение узнаёт, вышла ли новая версия, и говорит об этом в меню. Проверку можно выключить."
+        ]
+      }
+    },
+    {
+      "version": "0.4.1",
+      "date": "2026-12-24",
+      "notes": {
+        "uk": [
+          "Щоночі робиться резервна копія всіх даних. Копії видно в «Налаштуваннях»: їх можна зберегти, відновити або зробити нову одразу.",
+          "Відновлення підтверджує другий учасник. Теперішній стан перед цим теж стає копією.",
+          "Перенесення на інший сервер: «Відновити з копії» на першому екрані."
+        ],
+        "en": [
+          "All data is backed up every night. The backups are in Settings: download one, restore it, or make a new one right away.",
+          "The other participant confirms a restore. What is there now becomes a backup first.",
+          "Moving to another server: “Restore from a backup” on the first screen."
+        ],
+        "ru": [
+          "Каждую ночь делается резервная копия всех данных. Копии видно в «Настройках»: их можно скачать, восстановить или сделать новую сразу.",
+          "Восстановление подтверждает второй участник. Нынешнее состояние перед этим тоже становится копией.",
+          "Переезд на другой сервер: «Восстановить из копии» на первом экране."
+        ]
+      }
+    },
+    {
+      "version": "0.4.0",
+      "date": "2026-12-24",
+      "notes": {
+        "uk": [
+          "bubbles встановлюється вдома однією командою, в одному контейнері.",
+          "Застосунок відповідає лише домашній мережі та VPN і працює за nginx з HTTPS."
+        ],
+        "en": [
+          "bubbles installs at home with one command, in one container.",
+          "The app answers only the home network and VPN, and works behind nginx with HTTPS."
+        ],
+        "ru": [
+          "bubbles ставится дома одной командой, в одном контейнере.",
+          "Приложение отвечает только домашней сети и VPN и работает за nginx с HTTPS."
+        ]
+      }
+    }
+  ]
+}
