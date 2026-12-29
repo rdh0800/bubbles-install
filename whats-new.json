@@ -1,6 +1,36 @@
 {
   "releases": [
     {
+      "version": "0.5.2",
+      "date": "2026-12-29",
+      "notes": {
+        "uk": [
+          "Бульбашки пливуть плавно на будь-якому екрані, а рідина в них ожила: хвилі, плескіт і бризки, у кожній темі свої.",
+          "«Налаштування» → «Бульбашки»: «Рух» і «Рідину» можна вимкнути, на всіх своїх пристроях або лише на цьому.",
+          "Після перетягування все заспокоюється плавно, а слова в маленьких бульбашках більше не ріжуться."
+        ],
+        "en": [
+          "The bubbles glide smoothly on any screen, and the liquid in them is alive: waves, slosh and splashes, different in every theme.",
+          "“Settings” → “Bubbles”: “Movement” and “Liquid” can be switched off, on all your devices or only on this one.",
+          "After dragging everything calms down gently, and words in small bubbles are no longer cut in the middle."
+        ],
+        "ru": [
+          "Пузыри плывут плавно на любом экране, а жидкость в них ожила: волны, плеск и брызги, в каждой теме свои.",
+          "«Настройки» → «Пузыри»: «Движение» и «Жидкость» можно выключить, на всех своих устройствах или только на этом.",
+          "После перетаскивания всё успокаивается плавно, а слова в маленьких пузырях больше не режутся."
+        ]
+      }
+    },
+    {
+      "version": "0.5.1",
+      "date": "2026-12-28",
+      "notes": {
+        "uk": ["Кнопка «Перевірити зараз» у налаштуваннях, у блоці «Оновлення»: одразу каже, чи вийшла нова версія."],
+        "en": ["The button “Check now” in the settings, under “Updates”: it tells at once whether a new version is out."],
+        "ru": ["Кнопка «Проверить сейчас» в настройках, в блоке «Обновления»: сразу говорит, вышла ли новая версия."]
+      }
+    },
+    {
       "version": "0.5.0",
       "date": "2026-12-28",
       "notes": {
